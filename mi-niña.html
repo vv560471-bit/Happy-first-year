@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz 1er Aniversario!</title>
+    <!-- Importamos fuentes elegantes -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Fondo animado espectacular */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffb199, #ff0844);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Contenedor de partículas flotantes */
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Tarjeta principal con efecto de cristal */
+        .card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 40px 30px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        /* Títulos y textos */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #800020; /* Color vino elegante */
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #5a0016;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Corazón interactivo */
+        .heart-btn {
+            font-size: 80px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 10px 0;
+            animation: heartbeat 1.2s infinite;
+            transition: transform 0.3s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .instruction {
+            font-size: 0.9em;
+            color: #d10034;
+            font-weight: bold;
+            animation: pulse-text 2s infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Sección secreta (Poema) */
+        .secret-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 1s ease-in-out;
+        }
+
+        /* Clase que se activa con JS */
+        .card.open .secret-content {
+            max-height: 600px;
+            opacity: 1;
+            margin-top: 20px;
+        }
+
+        .card.open .instruction {
+            display: none;
+        }
+
+        .card.open .heart-btn {
+            animation: none;
+            font-size: 50px; /* Se hace más pequeño al abrir */
+            cursor: default;
+        }
+
+        .poem {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #800020;
+            line-height: 1.4;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 20px;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .outro {
+            font-size: 1.1em;
+            color: #5a0016;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Fondo de partículas -->
+    <div id="particles"></div>
+
+    <!-- Tarjeta Principal -->
+    <div class="card" id="loveCard">
+        <h1>¡Feliz 1er Año!</h1>
+        <p class="subtitle">Mi amor, mi vida, mi todo...</p>
+        
+        <!-- Botón de corazón interactivo -->
+        <div class="heart-btn" id="heartBtn">❤️</div>
+        <p class="instruction" id="instructionText">Toca el corazón para una sorpresa</p>
+
+        <!-- Contenido Oculto -->
+        <div class="secret-content">
+            <div class="poem">
+                Contigo el tiempo vuela,<br>
+                y el mundo se ve mejor.<br>
+                Eres mi luz, mi estrella,<br>
+                mi más grande y dulce amor.<br><br>
+                
+                Un año es el comienzo,<br>
+                de esta hermosa eternidad.<br>
+                A tu lado todo es perfecto,<br>
+                mi pedacito de felicidad.
+            </div>
+            <p class="outro">Gracias por los 365 días más increíbles de mi vida.<br><strong>¡Te amo muchísimo!</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Lógica para crear partículas flotantes (brillos y corazones)
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const symbols = ['❤️', '✨', '💖', '🌸', '💕', '⭐'];
+            const particleCount = window.innerWidth < 600 ? 25 : 50; // Menos en celular, más en PC
+
+            for (let i = 0; i < particleCount; i++) {
+                let particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                // Posición, tamaño y duración aleatorias para que se vea natural
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                particle.style.animationDuration = (Math.random() * 8 + 5) + 's';
+                particle.style.animationDelay = (Math.random() * 5) + 's';
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Ejecutar las partículas al cargar la página
+        window.onload = createParticles;
+
+        // Lógica para la interacción del corazón
+        const heartBtn = document.getElementById('heartBtn');
+        const loveCard = document.getElementById('loveCard');
+
+        heartBtn.addEventListener('click', function() {
+            // Añade la clase 'open' a la tarjeta para revelar el poema
+            loveCard.classList.add('open');
+            
+            // Genera una explosión extra de partículas al tocar el corazón
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    let p = document.createElement('div');
+                    p.className = 'particle';
+                    p.innerText = '💘';
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.fontSize = '30px';
+                    p.style.animationDuration = '3s';
+                    document.getElementById('particles').appendChild(p);
+                }, i * 100);
+            }
+        });
+    </script>
+</body>
+</html>
